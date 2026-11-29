@@ -1,0 +1,38 @@
+# Natalia Pascuas Vasquez
+# fundamentos de programacion
+# grupo 213022_731
+# codigo
+# Función que calcula la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+
+# Matriz de inventario
+inventario = [
+    ["A001", "Lápices", 15, 20],
+    ["A002", "Cuadernos", 25, 20],
+    ["A003", "Borradores", 5, 10],
+    ["A004", "Marcadores", 8, 15],
+    ["A005", "Reglas", 12, 12]
+]
+
+print("\nLISTA DE REABASTECIMIENTO")
+print("=" * 40)
+
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_pedir = calcular_pedido(stock_actual, stock_minimo)
+
+    print(f"Código: {codigo}")
+    print(f"Artículo: {nombre}")
+    print(f"Stock actual: {stock_actual}")
+    print(f"Stock mínimo: {stock_minimo}")
+    print(f"Cantidad a solicitar: {cantidad_pedir}")
+    print("-" * 40)
